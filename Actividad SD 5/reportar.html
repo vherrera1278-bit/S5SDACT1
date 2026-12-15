@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulario para registrar un rescate de un animal">
+    <title>Reportar Rescate | Sistema de Rescate y Adopción</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <div class="contenedor">
+            <h1>Sistema de Control de Rescate y Adopción</h1>
+            <nav class="nav-principal" aria-label="Menú principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="reportar.html" aria-current="page">Reportar Rescate</a></li>
+                    <li><a href="rescates.html">Ver Rescates</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <section class="seccion">
+            <h2>Reportar Nuevo Rescate</h2>
+            <p>Para registrar el rescate, llene todos los campos obligatorios (<span class="obligatorio">*</span>)</p>
+
+            <form action="#" method="post">
+                <fieldset class="fieldset">
+                    <legend>Datos del informante</legend>
+                    <div class="campo">
+                        <label for="nombre-reportante">Nombre completo <span class="obligatorio">*</span></label>
+                        <input class="input" type="text" id="nombre-reportante" name="nombre_reportante" required minlength="3" maxlength="100" autocomplete="name" placeholder="Ej: Gregory Villacrés">
+                    </div>
+                    <div class="campo">
+                        <label for="telefono">Teléfono de contacto <span class="obligatorio">*</span></label>
+                        <input class="input" type="tel" id="telefono" name="telefono" required pattern="[0-9]{7,15}" autocomplete="tel" placeholder="Ej: 3001234567">
+                    </div>
+                    <div class="campo">
+                        <label for="email">Correo electrónico <span class="obligatorio">*</span></label>
+                        <input class="input" type="email" id="email" name="email" required autocomplete="email" placeholder="ejemplo@correo.com">
+                    </div>
+                </fieldset>
+
+                <fieldset class="fieldset">
+                    <legend>Datos del animal</legend>
+                    <div class="campo">
+                        <label for="nombre-animal">Nombre del animal (si se conoce)</label>
+                        <input class="input" type="text" id="nombre-animal" name="nombre_animal" maxlength="50" placeholder="Ej: Chiquitín">
+                    </div>
+                    <div class="campo">
+                        <label for="especie">Especie <span class="obligatorio">*</span></label>
+                        <select class="select" id="especie" name="especie" required>
+                            <option value="">--Seleccione una especie--</option>
+                            <option value="perro">Perro</option>
+                            <option value="ave">Ave</option>
+                            <option value="tortuga">Tortuga</option>
+                            <option value="iguana">Iguana</option>
+                            <option value="gato">Gato</option>
+                            <option value="mariposa">Mariposa</option>
+                            <option value="lobo_marino">Lobo marino</option>
+                            <option value="hamster">Hámster</option>
+                            <option value="cerdo">Cerdo</option>
+                            <option value="burro">Burro</option>
+                            <option value="pato">Pato</option>
+                            <option value="mono">Mono</option>
+                            <option value="pinguino">Pingüino</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="condicion">Condición de salud <span class="obligatorio">*</span></label>
+                        <select class="select" id="condicion" name="condicion" required>
+                            <option value="">--Seleccione--</option>
+                            <option value="buena">Buena</option>
+                            <option value="regular">Regular</option>
+                            <option value="critica">Crítica</option>
+                        </select>
+                    </div>
+                </fieldset>
+
+                <fieldset class="fieldset">
+                    <legend>Ubicación y Detalles</legend>
+                    <div class="campo">
+                        <label for="direccion">Dirección del rescate <span class="obligatorio">*</span></label>
+                        <input class="input" type="text" id="direccion" name="direccion" required maxlength="150" placeholder="Ej: Calle 5 # 18-29">
+                    </div>
+                    <div class="campo">
+                        <label for="fecha">Fecha del rescate <span class="obligatorio">*</span></label>
+                        <input class="input" type="date" id="fecha" name="fecha" required>
+                    </div>
+                    <div class="campo">
+                        <label for="descripcion">Descripción del caso <span class="obligatorio">*</span></label>
+                        <textarea class="textarea" id="descripcion" name="descripcion" rows="4" required minlength="10" placeholder="Describa la situación del animal..."></textarea>
+                    </div>
+                </fieldset>
+
+                <div class="acciones">
+                    <button type="submit" class="btn btn--primario">Enviar Reporte</button>
+                    <button type="reset" class="btn btn--peligro">Limpiar Formulario</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor">
+            <p>&copy; 2026 Sistema de Rescate y Adopción. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
