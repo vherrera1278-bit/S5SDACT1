@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de Control de Rescate y Adopción de animales - Librería de componentes UI">
+    <title>Inicio | Sistema de Rescate y Adopción</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <div class="contenedor">
+            <h1>Sistema de Control de Rescate y Adopción</h1>
+            <p>Plataforma para la administración integral de rescates y adopciones</p>
+            <nav class="nav-principal" aria-label="Menú principal">
+                <ul>
+                    <li><a href="index.html" aria-current="page">Inicio</a></li>
+                    <li><a href="reportar.html">Reportar Rescate</a></li>
+                    <li><a href="rescates.html">Ver Rescates</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <section id="bienvenida" class="seccion">
+            <h2>Bienvenido al Sistema</h2>
+            <p>Este sistema posibilita la gestión, el registro y la consulta de los casos de rescate y adopción de animales. Los ciudadanos y rescatistas pueden informar sobre animales en condiciones vulnerables y conectarse con potenciales adoptantes a través de nuestra plataforma.</p>
+        </section>
+
+        <div class="layout-principal">
+            <section id="funcionalidades" class="seccion">
+                <h2>¿Qué puedes hacer aquí?</h2>
+
+                <article class="card mb-md">
+                    <h3 class="card__titulo">🐾 Reportar un rescate</h3>
+                    <p class="card__texto">Registra un nuevo caso de animal en situación vulnerable.</p>
+                    <a href="reportar.html" class="btn btn--primario">Ir al formulario de reporte</a>
+                </article>
+
+                <article class="card">
+                    <h3 class="card__titulo">📋 Consultar rescates</h3>
+                    <p class="card__texto">Visualiza la lista completa de rescates registrados y su estado actual.</p>
+                    <a href="rescates.html" class="btn btn--secundario">Ver lista de rescates</a>
+                </article>
+            </section>
+
+            <aside class="seccion">
+                <h2>Estadísticas del sistema</h2>
+                <ul>
+                    <li>Animales rescatados: <strong>228</strong></li>
+                    <li>Adopciones exitosas: <strong>105</strong></li>
+                    <li>Rescates en proceso: <strong>6</strong></li>
+                </ul>
+            </aside>
+        </div>
+
+        <!-- ============================================
+             DEMOSTRACIÓN DE LA LIBRERÍA DE COMPONENTES
+             ============================================ -->
+        <section class="seccion" id="demo-ui">
+            <h2>Guía visual de componentes (UI Kit)</h2>
+            <p>Esta sección demuestra los componentes reutilizables definidos en <code>style.css</code>.</p>
+
+            <!-- Botones -->
+            <h3>1. Botones</h3>
+            <div class="acciones mb-md">
+                <button class="btn btn--primario" type="button">Botón primario</button>
+                <button class="btn btn--secundario" type="button">Botón secundario</button>
+                <button class="btn btn--peligro" type="button">Botón de peligro</button>
+                <button class="btn btn--fantasma" type="button">Botón fantasma</button>
+            </div>
+
+            <!-- Formulario -->
+            <h3>2. Campos de formulario</h3>
+            <form action="#" method="post">
+                <div class="campo">
+                    <label for="demo-texto">Campo de texto</label>
+                    <input class="input" type="text" id="demo-texto" placeholder="Escribe algo...">
+                </div>
+                <div class="campo">
+                    <label for="demo-select">Lista desplegable</label>
+                    <select class="select" id="demo-select">
+                        <option value="">--Seleccione una especie--</option>
+                        <option value="perro">Perro</option>
+                        <option value="gato">Gato</option>
+                        <option value="ave">Ave</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="demo-textarea">Área de texto</label>
+                    <textarea class="textarea" id="demo-textarea" placeholder="Describe el caso..."></textarea>
+                </div>
+            </form>
+
+            <!-- Tarjetas -->
+            <h3>3. Tarjetas (Cards)</h3>
+            <div class="grid-cards mb-md">
+                <article class="card">
+                    <h4 class="card__titulo">Canela</h4>
+                    <div class="card__meta">
+                        <span class="badge badge--baja">Urgencia baja</span>
+                        <span class="badge badge--info">En adopción</span>
+                    </div>
+                    <p class="card__texto">Perro · Latacunga · Rescatada el 01/10/2026</p>
+                </article>
+                <article class="card">
+                    <h4 class="card__titulo">Sophi</h4>
+                    <div class="card__meta">
+                        <span class="badge badge--media">Urgencia media</span>
+                        <span class="badge badge--neutro">En tratamiento</span>
+                    </div>
+                    <p class="card__texto">Gato · Saquisilí · Rescatada el 05/11/2026</p>
+                </article>
+                <article class="card">
+                    <h4 class="card__titulo">Drupy</h4>
+                    <div class="card__meta">
+                        <span class="badge badge--alta">Urgencia alta</span>
+                        <span class="badge badge--info">Hospitalización</span>
+                    </div>
+                    <p class="card__texto">Perro · Salcedo · Rescatado el 18/10/2026</p>
+                </article>
+            </div>
+
+            <!-- Badges -->
+            <h3>4. Alertas / Badges</h3>
+            <p>
+                <span class="badge badge--alta">Alta</span>
+                <span class="badge badge--media">Media</span>
+                <span class="badge badge--baja">Baja</span>
+                <span class="badge badge--info">Info</span>
+                <span class="badge badge--neutro">Neutro</span>
+            </p>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor">
+            <p>&copy; 2026 Sistema de Rescate y Adopción</p>
+            <p>Contacto: <a href="mailto:rescate@animal.org">rescate@animal.org</a></p>
+        </div>
+    </footer>
+
+</body>
+</html>

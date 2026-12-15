@@ -1,0 +1,351 @@
+/* ============================================
+   1. VARIABLES Y RESET
+   ============================================ */
+:root {
+  /* Variables de color (para reutilizar) */
+  --color-primario: #2c7a7b;
+  --color-secundario: #38a169;
+  --color-fondo: #f7fafc;
+  --color-texto: #2d3748;
+  --color-borde: #cbd5e0;
+  --color-blanco: #ffffff;
+  --sombra: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --radio: 8px;
+}
+
+/* Reset básico: quita márgenes por defecto */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* hace que padding no aumente el ancho */
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+}
+
+/* ============================================
+   2. HEADER Y NAVEGACIÓN (Flexbox)
+   ============================================ */
+header {
+  background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+  color: var(--color-blanco);
+  padding: 1.5rem 2rem;
+  box-shadow: var(--sombra);
+}
+
+header h1 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+header p {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* Menú de navegación con FLEXBOX */
+nav ul {
+  list-style: none;
+  display: flex;          /* coloca los items en fila */
+  flex-wrap: wrap;        /* permite que bajen si no caben */
+  gap: 1rem;              /* separación entre items */
+  margin-top: 1rem;
+}
+
+nav a {
+  color: var(--color-blanco);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radio);
+  transition: background 0.3s;
+}
+
+nav a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Marca el link de la página actual */
+nav a[aria-current="page"] {
+  background-color: rgba(255, 255, 255, 0.3);
+  font-weight: bold;
+}
+
+/* ============================================
+   3. MAIN CON CSS GRID (layout principal)
+   ============================================ */
+main {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* En la página de inicio usamos GRID de 2 columnas */
+/* (contenido principal + aside lateral) */
+main:has(#bienvenida) {
+  display: grid;
+  grid-template-columns: 1fr 300px;  /* contenido + barra lateral */
+  grid-template-areas:
+    "bienvenida aside"
+    "funcionalidades aside";
+  gap: 2rem;
+}
+
+#bienvenida { grid-area: bienvenida; }
+#funcionalidades { grid-area: funcionalidades; }
+aside { grid-area: aside; }
+
+/* Estilos de secciones */
+section {
+  background: var(--color-blanco);
+  padding: 1.5rem;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  margin-bottom: 1.5rem;
+}
+
+section h2 {
+  color: var(--color-primario);
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--color-secundario);
+  padding-bottom: 0.5rem;
+}
+
+/* Artículos (funcionalidades) */
+article {
+  padding: 1rem;
+  margin: 1rem 0;
+  border-left: 4px solid var(--color-secundario);
+  background: var(--color-fondo);
+  border-radius: var(--radio);
+}
+
+article h3 {
+  color: var(--color-primario);
+  margin-bottom: 0.5rem;
+}
+
+/* Aside (estadísticas) */
+aside {
+  background: var(--color-blanco);
+  padding: 1.5rem;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  height: fit-content;
+}
+
+aside ul {
+  list-style: none;
+}
+
+aside li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+aside li:last-child {
+  border-bottom: none;
+}
+
+aside strong {
+  color: var(--color-primario);
+  font-size: 1.2rem;
+}
+
+/* ============================================
+   4. FORMULARIO (Flexbox + Grid)
+   ============================================ */
+fieldset {
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+legend {
+  font-weight: bold;
+  color: var(--color-primario);
+  padding: 0 0.5rem;
+}
+
+/* Cada campo del formulario */
+fieldset p {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-secundario);
+  box-shadow: 0 0 0 3px rgba(56, 161, 105, 0.2);
+}
+
+/* Botones en fila (Flexbox) */
+form > p:last-child {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--radio);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button[type="submit"] {
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+}
+
+button[type="reset"] {
+  background-color: var(--color-borde);
+  color: var(--color-texto);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra);
+}
+
+/* ============================================
+   5. TABLA RESPONSIVA
+   ============================================ */
+table {
+  width: 100%;
+  border-collapse: collapse;  /* quita espacios entre celdas */
+  background: var(--color-blanco);
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+caption {
+  font-weight: bold;
+  padding: 1rem;
+  color: var(--color-primario);
+}
+
+th,
+td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+thead th {
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+}
+
+tbody tr:hover {
+  background-color: var(--color-fondo);
+}
+
+tfoot th,
+tfoot td {
+  background-color: var(--color-fondo);
+  font-weight: bold;
+}
+
+/* ============================================
+   6. FOOTER
+   ============================================ */
+footer {
+  background-color: var(--color-texto);
+  color: var(--color-blanco);
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 2rem;
+}
+
+footer a {
+  color: var(--color-secundario);
+}
+
+/* ============================================
+   7. MEDIA QUERIES (Responsive)
+   ============================================ */
+
+/* TABLETS: máximo 900px */
+@media (max-width: 900px) {
+  main:has(#bienvenida) {
+    grid-template-columns: 1fr;   /* una sola columna */
+    grid-template-areas:
+      "bienvenida"
+      "funcionalidades"
+      "aside";
+  }
+
+  header h1 {
+    font-size: 1.3rem;
+  }
+}
+
+/* MÓVILES: máximo 600px */
+@media (max-width: 600px) {
+  header {
+    padding: 1rem;
+  }
+
+  nav ul {
+    flex-direction: column;  /* menú vertical en móvil */
+    gap: 0.5rem;
+  }
+
+  nav a {
+    display: block;
+    text-align: center;
+  }
+
+  main {
+    margin: 1rem auto;
+  }
+
+  section,
+  aside {
+    padding: 1rem;
+  }
+
+  /* La tabla se hace scroll horizontal en móvil */
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  /* Botones ocupan todo el ancho */
+  form > p:last-child {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+}

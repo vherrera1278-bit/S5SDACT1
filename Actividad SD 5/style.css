@@ -1,0 +1,466 @@
+/* ============================================================
+   DESIGN SYSTEM - Sistema de Rescate y Adopción
+   Actividad #5 - Librería de Componentes UI (CSS3 puro)
+   ============================================================ */
+
+/* ---------- 1. VARIABLES GLOBALES (:root) ---------- */
+:root {
+    /* Paleta corporativa */
+    --color-primario: #2e7d32;        /* Verde - rescate/naturaleza */
+    --color-primario-oscuro: #1b5e20;
+    --color-primario-claro: #a5d6a7;
+
+    --color-secundario: #1565c0;      /* Azul - confianza */
+    --color-secundario-oscuro: #0d47a1;
+
+    --color-exito: #43a047;           /* Verde éxito */
+    --color-error: #d32f2f;           /* Rojo error/peligro */
+    --color-advertencia: #f9a825;     /* Amarillo advertencia */
+
+    /* Neutros */
+    --color-fondo: #f4f6f8;
+    --color-superficie: #ffffff;
+    --color-texto: #212121;
+    --color-texto-suave: #616161;
+    --color-borde: #cfd8dc;
+
+    /* Tipografía */
+    --fuente-base: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --tamano-base: 1rem;
+    --linea-base: 1.6;
+
+    /* Espaciado */
+    --espacio-xs: 0.25rem;
+    --espacio-sm: 0.5rem;
+    --espacio-md: 1rem;
+    --espacio-lg: 1.5rem;
+    --espacio-xl: 2rem;
+
+    /* Bordes y sombras */
+    --radio-sm: 4px;
+    --radio-md: 8px;
+    --radio-lg: 14px;
+    --sombra-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+    --sombra-md: 0 4px 12px rgba(0, 0, 0, 0.10);
+    --sombra-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+    /* Transiciones */
+    --transicion: 0.25s ease-in-out;
+}
+
+/* ---------- 2. RESET Y BASE ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;             /* Modelo de cajas universal */
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--fuente-base);
+    font-size: var(--tamano-base);
+    line-height: var(--linea-base);
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+}
+
+h1, h2, h3, h4 {
+    line-height: 1.2;
+    margin-top: 0;
+    color: var(--color-primario-oscuro);
+}
+
+a {
+    color: var(--color-secundario);
+    text-decoration: none;
+    transition: color var(--transicion);
+}
+
+a:hover,
+a:focus {
+    color: var(--color-secundario-oscuro);
+    text-decoration: underline;
+}
+
+/* Contenedor general */
+.contenedor {
+    width: min(1100px, 92%);
+    margin-inline: auto;
+}
+
+/* ---------- 3. HEADER Y NAVEGACIÓN ---------- */
+.encabezado {
+    background: linear-gradient(135deg, var(--color-primario), var(--color-primario-oscuro));
+    color: #fff;
+    padding: var(--espacio-lg) 0;
+    box-shadow: var(--sombra-md);
+}
+
+.encabezado h1 {
+    color: #fff;
+    margin-bottom: var(--espacio-xs);
+    font-size: clamp(1.3rem, 2.5vw, 2rem);
+}
+
+.encabezado p {
+    margin: 0 0 var(--espacio-md);
+    opacity: 0.9;
+}
+
+.nav-principal ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-sm);
+}
+
+.nav-principal a {
+    display: inline-block;
+    padding: var(--espacio-sm) var(--espacio-md);
+    color: #fff;
+    border-radius: var(--radio-sm);
+    font-weight: 600;
+    transition: background-color var(--transicion), transform var(--transicion);
+}
+
+.nav-principal a:hover,
+.nav-principal a:focus {
+    background-color: rgba(255, 255, 255, 0.18);
+    text-decoration: none;
+    transform: translateY(-1px);
+    outline: none;
+}
+
+.nav-principal a[aria-current="page"] {
+    background-color: rgba(255, 255, 255, 0.28);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* ---------- 4. BOTONES ---------- */
+.btn {
+    display: inline-block;
+    padding: 0.65rem 1.4rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    border: 2px solid transparent;
+    border-radius: var(--radio-md);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color var(--transicion),
+                color var(--transicion),
+                box-shadow var(--transicion),
+                transform var(--transicion);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-md);
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--color-advertencia);
+    outline-offset: 2px;
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Variantes */
+.btn--primario {
+    background-color: var(--color-primario);
+    color: #fff;
+}
+.btn--primario:hover,
+.btn--primario:focus {
+    background-color: var(--color-primario-oscuro);
+    color: #fff;
+}
+
+.btn--secundario {
+    background-color: var(--color-secundario);
+    color: #fff;
+}
+.btn--secundario:hover,
+.btn--secundario:focus {
+    background-color: var(--color-secundario-oscuro);
+    color: #fff;
+}
+
+.btn--peligro {
+    background-color: var(--color-error);
+    color: #fff;
+}
+.btn--peligro:hover,
+.btn--peligro:focus {
+    background-color: #b71c1c;
+    color: #fff;
+}
+
+/* Botón fantasma (opcional, reutilizable) */
+.btn--fantasma {
+    background: transparent;
+    color: var(--color-primario);
+    border-color: var(--color-primario);
+}
+.btn--fantasma:hover,
+.btn--fantasma:focus {
+    background-color: var(--color-primario);
+    color: #fff;
+}
+
+/* ---------- 5. FORMULARIOS ---------- */
+.campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--espacio-md);
+}
+
+.campo label {
+    font-weight: 600;
+    margin-bottom: var(--espacio-xs);
+    color: var(--color-texto);
+}
+
+.campo .obligatorio {
+    color: var(--color-error);
+}
+
+/* Inputs, selects y textareas con estilo unificado */
+.input,
+.select,
+.textarea {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--color-texto);
+    background-color: var(--color-superficie);
+    border: 2px solid var(--color-borde);
+    border-radius: var(--radio-md);
+    transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+    color: var(--color-texto-suave);
+    opacity: 0.8;
+}
+
+.input:hover,
+.select:hover,
+.textarea:hover {
+    border-color: var(--color-primario-claro);
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.20);
+    outline: none;
+}
+
+.input:disabled,
+.select:disabled,
+.textarea:disabled {
+    background-color: #eceff1;
+    cursor: not-allowed;
+}
+
+.textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* Mensajes de error/ayuda */
+.campo .ayuda {
+    font-size: 0.85rem;
+    color: var(--color-texto-suave);
+    margin-top: var(--espacio-xs);
+}
+
+/* Fieldset estilizado */
+.fieldset {
+    border: 2px solid var(--color-borde);
+    border-radius: var(--radio-lg);
+    padding: var(--espacio-md);
+    margin-bottom: var(--espacio-lg);
+    background-color: var(--color-superficie);
+}
+
+.fieldset legend {
+    padding: 0 var(--espacio-sm);
+    font-weight: 700;
+    color: var(--color-primario-oscuro);
+}
+
+/* ---------- 6. TARJETAS (CARDS) ---------- */
+.card {
+    background-color: var(--color-superficie);
+    border-radius: var(--radio-lg);
+    box-shadow: var(--sombra-md);
+    padding: var(--espacio-lg);
+    transition: box-shadow var(--transicion), transform var(--transicion);
+    border-top: 4px solid var(--color-primario);
+}
+
+.card:hover {
+    box-shadow: var(--sombra-lg);
+    transform: translateY(-4px);
+}
+
+.card__titulo {
+    margin: 0 0 var(--espacio-sm);
+    font-size: 1.15rem;
+    color: var(--color-primario-oscuro);
+}
+
+.card__texto {
+    margin: 0 0 var(--espacio-md);
+    color: var(--color-texto-suave);
+}
+
+.card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-xs);
+    margin-bottom: var(--espacio-md);
+}
+
+/* Grid para agrupar tarjetas */
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--espacio-lg);
+}
+
+/* ---------- 7. BADGES / ALERTAS ---------- */
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-radius: 999px;
+    color: #fff;
+    line-height: 1.2;
+}
+
+.badge--alta {
+    background-color: var(--color-error);
+}
+
+.badge--media {
+    background-color: var(--color-advertencia);
+    color: #3e2723;
+}
+
+.badge--baja {
+    background-color: var(--color-exito);
+}
+
+.badge--info {
+    background-color: var(--color-secundario);
+}
+
+.badge--neutro {
+    background-color: var(--color-texto-suave);
+}
+
+/* ---------- 8. TABLA ---------- */
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--color-superficie);
+    border-radius: var(--radio-md);
+    overflow: hidden;
+    box-shadow: var(--sombra-sm);
+}
+
+.tabla caption {
+    caption-side: top;
+    text-align: left;
+    padding: var(--espacio-sm) 0;
+    font-weight: 600;
+    color: var(--color-texto-suave);
+}
+
+.tabla th,
+.tabla td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla thead th {
+    background-color: var(--color-primario);
+    color: #fff;
+    font-weight: 700;
+}
+
+.tabla tbody tr:nth-child(even) {
+    background-color: #f7f9fa;
+}
+
+.tabla tbody tr:hover {
+    background-color: var(--color-primario-claro);
+    transition: background-color var(--transicion);
+}
+
+.tabla tfoot th,
+.tabla tfoot td {
+    background-color: #e8f5e9;
+    font-weight: 700;
+}
+
+/* ---------- 9. SECCIONES Y LAYOUT ---------- */
+.seccion {
+    background-color: var(--color-superficie);
+    border-radius: var(--radio-lg);
+    padding: var(--espacio-lg);
+    margin-bottom: var(--espacio-lg);
+    box-shadow: var(--sombra-sm);
+}
+
+.layout-principal {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacio-lg);
+}
+
+/* En pantallas grandes, aside a la derecha */
+@media (min-width: 900px) {
+    .layout-principal {
+        grid-template-columns: 2fr 1fr;
+        align-items: start;
+    }
+}
+
+/* ---------- 10. FOOTER ---------- */
+.pie {
+    text-align: center;
+    padding: var(--espacio-lg) 0;
+    color: var(--color-texto-suave);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--color-borde);
+    margin-top: var(--espacio-xl);
+}
+
+/* ---------- 11. UTILIDADES ---------- */
+.mt-md { margin-top: var(--espacio-md); }
+.mb-md { margin-bottom: var(--espacio-md); }
+.texto-centro { text-align: center; }
+.acciones { display: flex; gap: var(--espacio-sm); flex-wrap: wrap; }

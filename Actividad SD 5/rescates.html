@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Listado completo de rescates registrados en el sistema">
+    <title>Rescates Registrados | Sistema de Rescate y Adopción</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <div class="contenedor">
+            <h1>Sistema de Control de Rescate y Adopción</h1>
+            <nav class="nav-principal" aria-label="Menú principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="reportar.html">Reportar Rescate</a></li>
+                    <li><a href="rescates.html" aria-current="page">Ver Rescates</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <section class="seccion">
+            <h2>Rescates Registrados</h2>
+            <p>A continuación se muestran todos los rescates registrados en el sistema.</p>
+
+            <table class="tabla">
+                <caption>Registro de rescates — Actualizado al 2026</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Especie</th>
+                        <th scope="col">Condición</th>
+                        <th scope="col">Ciudad</th>
+                        <th scope="col">Fecha</th>
+                        <th scope="col">Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">001</th>
+                        <td>Canela</td>
+                        <td>Perro</td>
+                        <td><span class="badge badge--baja">Buena</span></td>
+                        <td>Latacunga</td>
+                        <td><time datetime="2026-10-01">01/10/2026</time></td>
+                        <td><span class="badge badge--info">En adopción</span></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">002</th>
+                        <td>Sophi</td>
+                        <td>Gato</td>
+                        <td><span class="badge badge--media">Regular</span></td>
+                        <td>Saquisilí</td>
+                        <td><time datetime="2026-11-05">05/11/2026</time></td>
+                        <td><span class="badge badge--neutro">En tratamiento</span></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">003</th>
+                        <td>Drupy</td>
+                        <td>Perro</td>
+                        <td><span class="badge badge--alta">Crítica</span></td>
+                        <td>Salcedo</td>
+                        <td><time datetime="2026-10-18">18/10/2026</time></td>
+                        <td><span class="badge badge--info">Hospitalización</span></td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th scope="row" colspan="6">Total de rescates registrados:</th>
+                        <td><strong>3</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor">
+            <p>&copy; 2026 Sistema de Rescate y Adopción.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
